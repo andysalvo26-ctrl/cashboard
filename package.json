@@ -1,0 +1,22 @@
+{
+  "name": "cashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "cd threadline && npm run dev",
+    "build": "cd threadline && npm run build",
+    "start": "cd threadline && npm run start",
+    "lint": "cd threadline && npm run lint",
+    "robot:install": "cd threadline && npm run robot:install",
+    "robot:test": "cd threadline && npm run robot:test",
+    "robot:report": "cd threadline && npm run robot:report",
+    "robot:run": "cd threadline && npm run robot:run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "autoprefixer": "^10.4.24",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  },
+  "description": "Root package - delegates all commands to /threadline. Tailwind CSS lives in /threadline only."
+}
