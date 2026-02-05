@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { generateThreadBundles, type ThreadBundle } from '@/lib/thread-bundles';
 import { getAllThreads, getThreadMessages } from '@/lib/threads';
+import { shouldRegenerateSuggestions, saveSuggestionsCache } from '@/lib/suggestions-cache';
 
 // Prevent caching to ensure fresh suggestions
 export const dynamic = 'force-dynamic';
@@ -136,25 +137,20 @@ function validateBundles(bundles: any[]): ThreadBundle[] {
 }
 
 export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const maxBundles = parseInt(url.searchParams.get('maxBundles') || '5', 10);
-  
-  let bundles: ThreadBundle[] = [];
-  
-  // Try real generator first
   try {
-    console.log('[V3-SUGGESTIONS-API] Attempting real suggestion generation');
-    bundles = await generateThreadBundles(maxBundles);
+    const url = new URL(request.url);
+    const maxBundles = parseInt(url.searchParams.get('maxBundles') || '5', 10);
     
-    // Validate bundles
-    bundles = validateBundles(bundles);
+    // Check cache and thresholds before generating
+    const { shouldRegenerate, reason, cache } = await shouldRegenerateSuggestions();
     
-    if (bundles.length > 0) {
-      console.log(`[V3-SUGGESTIONS-API] Generated ${bundles.length} bundles successfully`);
+    // Return cached suggestions if available and regeneration not needed
+    if (!shouldRegenerate && cache && cache.suggestions.length > 0) {
+      console.log(`[V3-SUGGESTIONS-API] Returning cached suggestions (reason: ${reason})`);
       return NextResponse.json(
         {
           ok: true,
-          bundles,
+          bundles: cache.suggestions.slice(0, maxBundles),
         },
         {
           headers: {
@@ -164,42 +160,94 @@ export async function GET(request: Request) {
           },
         }
       );
-    } else {
-      console.log('[V3-SUGGESTIONS-API] Real generator returned empty, falling back');
     }
-  } catch (error: any) {
-    console.error('[V3-SUGGESTIONS-API] Error in real generator:', error.message);
-    console.error('[V3-SUGGESTIONS-API] Error stack:', error.stack);
-    console.log('[V3-SUGGESTIONS-API] Falling back to fallback generation');
-  }
-  
-  // Fallback: generate simple bundles from recent threads
-  try {
-    bundles = await generateFallbackBundles(maxBundles);
-    bundles = validateBundles(bundles);
     
-    console.log(`[V3-SUGGESTIONS-API] Fallback generated ${bundles.length} bundles`);
+    let bundles: ThreadBundle[] = [];
     
-    // Ensure we return at least 3 bundles if threads exist (fallback should handle this)
-    // But if fallback also fails, we'll return what we have
-  } catch (error: any) {
-    console.error('[V3-SUGGESTIONS-API] Error in fallback generation:', error.message);
-    console.error('[V3-SUGGESTIONS-API] Fallback error stack:', error.stack);
-    bundles = [];
-  }
-  
-  // Always return 200 with ok:true, even if bundles is empty
-  return NextResponse.json(
-    {
-      ok: true,
-      bundles,
-    },
-    {
-      headers: {
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
-        'Pragma': 'no-cache',
-        'Expires': '0',
+    // Try real generator first (LLM-driven if available, else heuristic)
+    try {
+      console.log(`[V3-SUGGESTIONS-API] Attempting real suggestion generation (reason: ${reason})`);
+      bundles = await generateThreadBundles(maxBundles);
+      
+      // Validate bundles
+      bundles = validateBundles(bundles);
+      
+      if (bundles.length > 0) {
+        const llmCount = bundles.filter(b => b.kind).length;
+        const source = llmCount > 0 ? 'LLM' : 'heuristic';
+        console.log(`[V3-SUGGESTIONS-API] Generated ${bundles.length} bundles successfully (${llmCount} LLM, ${bundles.length - llmCount} heuristic, source: ${source})`);
+        
+        // Save to cache for future requests
+        await saveSuggestionsCache(bundles);
+        
+        return NextResponse.json(
+          {
+            ok: true,
+            bundles,
+          },
+          {
+            headers: {
+              'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+              'Pragma': 'no-cache',
+              'Expires': '0',
+            },
+          }
+        );
+      } else {
+        console.log('[V3-SUGGESTIONS-API] Real generator returned empty, falling back');
+      }
+    } catch (error: any) {
+      console.error('[V3-SUGGESTIONS-API] Error in real generator:', error.message);
+      console.error('[V3-SUGGESTIONS-API] Error stack:', error.stack);
+      console.log('[V3-SUGGESTIONS-API] Falling back to fallback generation');
+    }
+    
+    // Fallback: generate simple bundles from recent threads
+    try {
+      bundles = await generateFallbackBundles(maxBundles);
+      bundles = validateBundles(bundles);
+      
+      console.log(`[V3-SUGGESTIONS-API] Fallback generated ${bundles.length} bundles`);
+      
+      // Cache fallback bundles too (they're still valid suggestions)
+      if (bundles.length > 0) {
+        await saveSuggestionsCache(bundles);
+      }
+    } catch (error: any) {
+      console.error('[V3-SUGGESTIONS-API] Error in fallback generation:', error.message);
+      console.error('[V3-SUGGESTIONS-API] Fallback error stack:', error.stack);
+      bundles = [];
+    }
+    
+    // Always return 200 with ok:true, even if bundles is empty
+    return NextResponse.json(
+      {
+        ok: true,
+        bundles,
       },
-    }
-  );
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+        },
+      }
+    );
+  } catch (error: any) {
+    // Ultimate fallback: return empty array
+    console.error('[V3-SUGGESTIONS-API] Unexpected error in GET handler:', error.message);
+    return NextResponse.json(
+      {
+        ok: true,
+        bundles: [],
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+        },
+      }
+    );
+  }
 }

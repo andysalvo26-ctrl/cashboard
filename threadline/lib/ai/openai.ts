@@ -6,7 +6,7 @@
  */
 
 import OpenAI from 'openai';
-import { OPENAI_API_KEY, OPENAI_CHAT_MODEL, OPENAI_PAGE_MODEL } from '../env';
+import { OPENAI_API_KEY, OPENAI_CHAT_MODEL, OPENAI_PAGE_MODEL, OPENAI_SUGGESTIONS_MODEL } from '../env';
 
 // Validate presets at module load (dev-only)
 if (process.env.NODE_ENV === 'development') {
@@ -123,6 +123,39 @@ async function resolveChatModel(threadModel?: string | null): Promise<string> {
   console.warn(`[AI_MODEL] Falling back to default: ${SAFE_DEFAULT_MODEL}`);
   
   return SAFE_DEFAULT_MODEL;
+}
+
+/**
+ * Resolve suggestions model: validate env value or fall back to chat model
+ */
+export async function resolveSuggestionsModel(): Promise<string> {
+  const requestedModel = OPENAI_SUGGESTIONS_MODEL || OPENAI_CHAT_MODEL || SAFE_DEFAULT_MODEL;
+  
+  // If using chat model fallback, use it directly
+  if (!OPENAI_SUGGESTIONS_MODEL || OPENAI_SUGGESTIONS_MODEL === OPENAI_CHAT_MODEL) {
+    const chatModel = await resolveChatModel();
+    console.log(`[AI_MODEL] Using chat model for suggestions: ${chatModel}`);
+    return chatModel;
+  }
+  
+  // Validate against available models
+  const availableModels = await listAvailableModelIds();
+  
+  // If we couldn't fetch models (API error), trust the env value but log warning
+  if (availableModels.length === 0) {
+    console.warn(`[AI_MODEL] Could not validate suggestions model "${requestedModel}" (models.list failed), using as-is`);
+    return requestedModel;
+  }
+  
+  // Check if requested model exists
+  if (availableModels.includes(requestedModel)) {
+    console.log(`[AI_MODEL] Using validated suggestions model: ${requestedModel}`);
+    return requestedModel;
+  }
+  
+  // Model not found - fall back to chat model
+  console.warn(`[AI_MODEL] Suggestions model "${requestedModel}" not found, falling back to chat model`);
+  return await resolveChatModel();
 }
 
 /**

@@ -1019,8 +1019,8 @@ export default function NewArtifactPage() {
           {/* Preview Badge - Clear indication this is not saved */}
           <div className="sticky top-0 z-20 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-6 py-2">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
-              <span className="px-2.5 py-1 text-xs font-semibold bg-yellow-50 dark:bg-yellow-950 text-yellow-700 dark:text-yellow-300 rounded border border-yellow-200 dark:border-yellow-800">
-                ⚠ Preview • Not saved
+              <span className="px-2.5 py-1 text-xs font-semibold rounded border" style={{ background: 'var(--bg)', color: 'var(--muted)', borderColor: 'var(--border)' }}>
+                Preview • Not saved
               </span>
             </div>
           </div>

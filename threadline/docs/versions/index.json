@@ -1,0 +1,15 @@
+{
+  "activeSpecVersion": "V6.1",
+  "activeBuildContractVersion": "V7.0",
+  "activeImplementationVersion": "V7.4",
+  "canonicalPaths": {
+    "spec": "specs/versions/v6/Threadline_V6_MVP_Product_Spec.md",
+    "buildContract": "specs/Threadline_V7_Build_Contract.md",
+    "codebaseAlignedDoc": "specs/versions/v4/Threadline_Build_Spec_v4_codebase_aligned.md",
+    "currentMd": "docs/versions/CURRENT.md",
+    "latestPlan": "docs/versions/V7.4_Implementation_Plan.md",
+    "latestChangelog": "docs/versions/V7.4_ChangeLog.md",
+    "latestAudit": "docs/audits/AUDIT_Auth_V7.3.md"
+  },
+  "updatedAt": "2026-02-01T02:00:00.000Z"
+}

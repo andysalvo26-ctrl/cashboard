@@ -1,9 +1,12 @@
 /**
  * Background job: Generate thread embedding
  * Triggered after summary is created/updated
+ * 
+ * NOTE: Embeddings are not stored in Supabase in MVP (would need pgvector).
+ * This job is a placeholder that logs success but doesn't persist embeddings.
  */
 
-import { getThread, updateThreadEmbedding } from '../threads';
+import { getThreadById } from '../db';
 import { OPENAI_API_KEY } from '../env';
 
 /**
@@ -18,7 +21,7 @@ export async function embedThread(threadId: string): Promise<number[] | null> {
       return null;
     }
 
-    const thread = await getThread(threadId);
+    const thread = await getThreadById(threadId);
     if (!thread) {
       console.warn(`[JOB] Thread ${threadId} not found for embedding`);
       return null;
@@ -47,9 +50,9 @@ export async function embedThread(threadId: string): Promise<number[] | null> {
       throw new Error('Invalid embedding response from OpenAI');
     }
 
-    // Store embedding
-    await updateThreadEmbedding(threadId, embedding);
-    console.log(`[JOB] Embedding generated for thread ${threadId} (${embedding.length} dimensions)`);
+    // NOTE: In MVP, embeddings are not persisted (would need pgvector extension)
+    // For now, just log success - embeddings can be used in-memory for suggestions
+    console.log(`[JOB] Embedding generated for thread ${threadId} (${embedding.length} dimensions) - not persisted in MVP`);
     return embedding;
   } catch (error: any) {
     console.error(`[JOB] Error generating embedding for thread ${threadId}:`, error.message);

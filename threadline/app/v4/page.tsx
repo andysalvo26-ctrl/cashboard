@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Button from '@/components/v4/shared/Button';
 import LoadingSkeleton from '@/components/v4/shared/LoadingSkeleton';
@@ -32,7 +32,6 @@ export default function V4Dashboard() {
   const [loadingPages, setLoadingPages] = useState(true);
   const [errorBundles, setErrorBundles] = useState<string | null>(null);
   const [errorPages, setErrorPages] = useState<string | null>(null);
-  const refreshIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const loadBundles = useCallback(async () => {
     setLoadingBundles(true);
@@ -73,13 +72,13 @@ export default function V4Dashboard() {
     }
   }, []);
 
-  // Initial load
+  // Initial load on mount
   useEffect(() => {
     loadBundles();
     loadPages();
   }, [loadBundles, loadPages]);
 
-  // Refresh when navigating back to dashboard
+  // Refresh when navigating back to dashboard (only on pathname change, not timer)
   useEffect(() => {
     if (pathname === '/v4') {
       loadBundles();
@@ -87,21 +86,17 @@ export default function V4Dashboard() {
     }
   }, [pathname, loadBundles, loadPages]);
 
-  // Poll every 5 seconds for fresh suggestions
+  // Refetch suggestions when a message is sent (via custom event) - explicit invalidate
   useEffect(() => {
-    if (pathname === '/v4') {
-      refreshIntervalRef.current = setInterval(() => {
-        loadBundles();
-        loadPages();
-      }, 5000);
+    const handleMessageSent = () => {
+      loadBundles();
+    };
 
-      return () => {
-        if (refreshIntervalRef.current) {
-          clearInterval(refreshIntervalRef.current);
-        }
-      };
-    }
-  }, [pathname, loadBundles, loadPages]);
+    window.addEventListener('threadline:message-sent', handleMessageSent);
+    return () => {
+      window.removeEventListener('threadline:message-sent', handleMessageSent);
+    };
+  }, [loadBundles]);
 
   const handleNewChat = useCallback(async () => {
     try {

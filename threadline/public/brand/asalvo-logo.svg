@@ -1,0 +1,8 @@
+<svg width="400" height="140" viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- ASALVO text -->
+  <text x="50" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="600" fill="#475569" letter-spacing="4">ASALVO</text>
+  <!-- Underline -->
+  <line x1="50" y1="80" x2="320" y2="80" stroke="#475569" stroke-width="2"/>
+  <!-- creative text -->
+  <text x="130" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="400" fill="#1a1a2e" letter-spacing="2">creative</text>
+</svg>

@@ -1,16 +1,50 @@
 @import "tailwindcss";
 
+/* ==================== BRAND TOKENS ==================== */
+/* Source: lib/brand/brand.ts — keep in sync */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colors - Light Mode (Clean Tool Website) */
+  --bg: #ffffff;
+  --panel: #fafafa;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #111827;
+  --accent-fg: #ffffff;
+  --subtle: #f9fafb;
+
+  /* Fonts */
+  --font-display: var(--font-raleway), system-ui, sans-serif;
+  --font-body: var(--font-rubik), system-ui, sans-serif;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease-standard: ease-out;
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0a0a0a;
+    --panel: #171717;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --accent: #fafafa;
+    --accent-fg: #0a0a0a;
+    --subtle: #1c1c1c;
   }
 }
+
+/* ==================== BASE STYLES ==================== */
 
 html,
 body {
@@ -20,7 +54,60 @@ body {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use display font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+
+.bg-panel {
+  background-color: var(--panel);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.border-brand {
+  border-color: var(--border);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.text-accent-fg {
+  color: var(--accent-fg);
+}
+
+/* ==================== COMPONENT OVERRIDES ==================== */
+
+/* Ensure inputs use brand colors */
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* Focus states use accent */
+input:focus, textarea:focus, select:focus, button:focus {
+  outline-color: var(--accent);
+}
+
+/* Transitions use brand motion */
+.transition-brand {
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-standard);
+}
+
+.transition-brand-fast {
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
 }

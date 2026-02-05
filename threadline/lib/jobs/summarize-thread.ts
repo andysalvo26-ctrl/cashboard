@@ -3,7 +3,7 @@
  * Triggered when thread reaches 3+ user messages, debounced 5 seconds
  */
 
-import { getThread, getThreadMessages, updateThreadSummary } from '../threads';
+import { getThreadById, getThreadMessagesById, updateThreadSummary } from '../db';
 import { generateChatReply } from '../ai/openai';
 
 const SUMMARY_SYSTEM_PROMPT = `Summarize this conversation thread for the user's own future reuse. Return a 3-5 sentence plain-text summary that uses only content from the conversation, hints at utility without guessing intent, and is markdown-safe. Do not include advice, recommendations, or interpretations of user intent.`;
@@ -14,13 +14,13 @@ const SUMMARY_SYSTEM_PROMPT = `Summarize this conversation thread for the user's
  */
 export async function summarizeThread(threadId: string): Promise<string | null> {
   try {
-    const thread = await getThread(threadId);
+    const thread = await getThreadById(threadId);
     if (!thread) {
       console.warn(`[JOB] Thread ${threadId} not found for summarization`);
       return null;
     }
 
-    const messages = await getThreadMessages(threadId);
+    const messages = await getThreadMessagesById(threadId);
     
     // Only summarize if thread has 3+ total messages
     if (messages.length < 3) {

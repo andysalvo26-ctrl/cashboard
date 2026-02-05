@@ -1,0 +1,32 @@
+{
+  "thread_1769895784913_91g3crw87": {
+    "id": "thread_1769895784913_91g3crw87",
+    "title": "Tell me about how to start a business",
+    "createdAt": 1769895784913,
+    "updatedAt": 1769895797328,
+    "lastActivityAt": 1769895797328,
+    "archived": false,
+    "modelPreset": "balanced"
+  },
+  "thread_1769895799854_50qbp6gp7": {
+    "id": "thread_1769895799854_50qbp6gp7",
+    "title": "Tell me about the differences between a business",
+    "createdAt": 1769895799854,
+    "updatedAt": 1769895824068,
+    "lastActivityAt": 1769895824068,
+    "archived": false,
+    "modelPreset": "balanced"
+  },
+  "thread_1769896440296_lwi3t1vop": {
+    "id": "thread_1769896440296_lwi3t1vop",
+    "title": "Can we analyze the comparitive analyssi so we",
+    "createdAt": 1769896440297,
+    "updatedAt": 1769896463041,
+    "lastActivityAt": 1769896463041,
+    "attachedPageIds": [
+      "artifact_1769896421209_m3szxpnnq"
+    ],
+    "archived": false,
+    "modelPreset": "balanced"
+  }
+}

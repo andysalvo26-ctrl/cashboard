@@ -1,0 +1,135 @@
+{
+  "msg_1769891970181_47t1eqy4c": {
+    "id": "msg_1769891970181_47t1eqy4c",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "user",
+    "content": "I’m planning my week. I need a simple schedule.",
+    "createdAt": 1769891970181
+  },
+  "msg_1769891975803_h895v08xl": {
+    "id": "msg_1769891975803_h895v08xl",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "assistant",
+    "content": "Creating a simple weekly schedule can help you stay organized and manage your time effectively. Here's a basic template you can customize according to your needs:\n\n### Monday\n- **Morning:**\n  - [ ] Review weekly goals\n  - [ ] Prioritize tasks for the day\n- **Afternoon:**\n  - [ ] Work on priority project\n- **Evening:**\n  - [ ] Exercise or leisure activity\n  - [ ] Prepare for Tuesday\n\n### Tuesday\n- **Morning:**\n  - [ ] Quick team meeting/check-in\n  - [ ] Continue priority project\n- **Afternoon:**\n  - [ ] Emails and admin tasks\n- **Evening:**\n  - [ ] Social or family time\n\n### Wednesday\n- **Morning:**\n  - [ ] Mid-week review and adjustments\n  - [ ] Focused work session\n- **Afternoon:**\n  - [ ] Learning or professional development\n- **Evening:**\n  - [ ] Relax and unwind\n\n### Thursday\n- **Morning:**\n  - [ ] Progress check on projects\n  - [ ] Address pending tasks\n- **Afternoon:**\n  - [ ] Collaborate with colleagues/partners\n- **Evening:**\n  - [ ] Hobby or creative activity\n\n### Friday\n- **Morning:**\n  - [ ] Wrap up the week's work\n  - [ ] Plan for next week\n- **Afternoon:**\n  - [ ] Networking or catch-up calls\n- **Evening:**\n  - [ ] Celebrate achievements of the week\n\n### Saturday\n- **Morning:**\n  - [ ] Household chores or errands\n- **Afternoon:**\n  - [ ] Outdoor activity or relaxation\n- **Evening:**\n  - [ ] Movie night or reading\n\n### Sunday\n- **Morning:**\n  - [ ] Brunch and leisure\n- **Afternoon:**\n  - [ ] Plan meals and prep for the week\n- **Evening:**\n  - [ ] Reflect on the past week and set intentions for the next\n\nFeel free to adjust the activities and time slots to better suit your personal and professional commitments.",
+    "createdAt": 1769891975803
+  },
+  "msg_1769891976665_e8duglwon": {
+    "id": "msg_1769891976665_e8duglwon",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "user",
+    "content": "I have class Mon/Wed, gym Tue/Thu, and I want one deep work block.",
+    "createdAt": 1769891976665
+  },
+  "msg_1769891983388_ehq1yonml": {
+    "id": "msg_1769891983388_ehq1yonml",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "assistant",
+    "content": "Based on your commitments, here’s a simple weekly schedule that includes your classes, gym sessions, and a dedicated deep work block:\n\n### Monday\n- **Morning:**\n  - [ ] Class\n- **Afternoon:**\n  - [ ] Review class notes\n  - [ ] Quick check on weekly priorities\n- **Evening:**\n  - [ ] Relax and unwind\n\n### Tuesday\n- **Morning:**\n  - [ ] Work on tasks or projects\n- **Afternoon:**\n  - [ ] Gym\n- **Evening:**\n  - [ ] Social or leisure activity\n\n### Wednesday\n- **Morning:**\n  - [ ] Class\n- **Afternoon:**\n  - [ ] Deep Work Block (2-3 hours of focused work on a major project or task)\n- **Evening:**\n  - [ ] Review progress and plan Thursday\n\n### Thursday\n- **Morning:**\n  - [ ] Work on remaining tasks\n- **Afternoon:**\n  - [ ] Gym\n- **Evening:**\n  - [ ] Hobby or relaxation\n\n### Friday\n- **Morning:**\n  - [ ] Wrap up weekly tasks\n- **Afternoon:**\n  - [ ] Review and plan for next week\n- **Evening:**\n  - [ ] Enjoy a leisure activity\n\n### Saturday\n- **Morning:**\n  - [ ] Household chores or errands\n- **Afternoon:**\n  - [ ] Outdoor activity or social time\n- **Evening:**\n  - [ ] Relax with a book or movie\n\n### Sunday\n- **Morning:**\n  - [ ] Leisurely breakfast\n- **Afternoon:**\n  - [ ] Meal prep and plan for the week\n- **Evening:**\n  - [ ] Reflect on the past week and set goals for the next\n\nThis schedule balances your classes and gym sessions, and includes a dedicated deep work block on Wednesday when you don't have gym, allowing you to focus intensely on important tasks. Adjust the specific time slots as needed to fit your personal preferences and energy levels.",
+    "createdAt": 1769891983388
+  },
+  "msg_1769891984372_uiq80l0qm": {
+    "id": "msg_1769891984372_uiq80l0qm",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "user",
+    "content": "Can you draft a weekly plan and a checklist?",
+    "createdAt": 1769891984372
+  },
+  "msg_1769891990164_qgb4vlttk": {
+    "id": "msg_1769891990164_qgb4vlttk",
+    "threadId": "thread_1769891969785_qghrg2kr0",
+    "role": "assistant",
+    "content": "Certainly! Here's a draft of a weekly plan and a corresponding checklist to help you organize your week:\n\n### Weekly Plan\n\n#### Monday\n- **Morning:**\n  - Attend class\n- **Afternoon:**\n  - Review class notes\n  - Quick check on weekly priorities\n- **Evening:**\n  - Relax and unwind\n\n#### Tuesday\n- **Morning:**\n  - Work on tasks or projects\n- **Afternoon:**\n  - Gym\n- **Evening:**\n  - Social or leisure activity\n\n#### Wednesday\n- **Morning:**\n  - Attend class\n- **Afternoon:**\n  - Deep Work Block (2-3 hours of focused work)\n- **Evening:**\n  - Review progress and plan Thursday\n\n#### Thursday\n- **Morning:**\n  - Work on remaining tasks\n- **Afternoon:**\n  - Gym\n- **Evening:**\n  - Hobby or relaxation\n\n#### Friday\n- **Morning:**\n  - Wrap up weekly tasks\n- **Afternoon:**\n  - Review and plan for next week\n- **Evening:**\n  - Enjoy a leisure activity\n\n#### Saturday\n- **Morning:**\n  - Household chores or errands\n- **Afternoon:**\n  - Outdoor activity or social time\n- **Evening:**\n  - Relax with a book or movie\n\n#### Sunday\n- **Morning:**\n  - Leisurely breakfast\n- **Afternoon:**\n  - Meal prep and plan for the week\n- **Evening:**\n  - Reflect on the past week and set goals for the next\n\n### Weekly Checklist\n\n#### Monday\n- [ ] Attend class\n- [ ] Review class notes\n- [ ] Check weekly priorities\n\n#### Tuesday\n- [ ] Morning tasks/projects\n- [ ] Gym session\n- [ ] Social or leisure activity\n\n#### Wednesday\n- [ ] Attend class\n- [ ] Complete Deep Work Block\n- [ ] Plan for Thursday\n\n#### Thursday\n- [ ] Morning tasks\n- [ ] Gym session\n- [ ] Enjoy a hobby\n\n#### Friday\n- [ ] Wrap up tasks\n- [ ] Review and plan next week\n- [ ] Leisure activity\n\n#### Saturday\n- [ ] Complete household chores/errands\n- [ ] Outdoor activity or social time\n- [ ] Relax with a book or movie\n\n#### Sunday\n- [ ] Enjoy a leisurely breakfast\n- [ ] Meal prep for the week\n- [ ] Reflect and set goals for next week\n\nYou can adjust the specific tasks and time allocations as needed to fit your personal schedule and commitments. This structure should help you stay organized and ensure you meet your weekly goals.",
+    "createdAt": 1769891990164
+  },
+  "msg_1769893096227_q91ora2ox": {
+    "id": "msg_1769893096227_q91ora2ox",
+    "threadId": "thread_1769893092476_52ybmfdpa",
+    "role": "user",
+    "content": "hey there",
+    "createdAt": 1769893096227
+  },
+  "msg_1769893096711_ihex00cd5": {
+    "id": "msg_1769893096711_ihex00cd5",
+    "threadId": "thread_1769893092476_52ybmfdpa",
+    "role": "assistant",
+    "content": "Hello! How can I assist you today?",
+    "createdAt": 1769893096711
+  },
+  "msg_1769894664752_zv71x5nz6": {
+    "id": "msg_1769894664752_zv71x5nz6",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "hey",
+    "createdAt": 1769894664752
+  },
+  "msg_1769894665605_ud57wzypp": {
+    "id": "msg_1769894665605_ud57wzypp",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "assistant",
+    "content": "Hello! How can I assist you today?",
+    "createdAt": 1769894665605
+  },
+  "msg_1769895412621_721zdqwv6": {
+    "id": "msg_1769895412621_721zdqwv6",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "it works, i jsut tested this",
+    "createdAt": 1769895412621
+  },
+  "msg_1769895414213_j60nyea7t": {
+    "id": "msg_1769895414213_j60nyea7t",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "assistant",
+    "content": "Great! If you have any questions or need assistance with anything, feel free to let me know. I'm here to help!",
+    "createdAt": 1769895414214
+  },
+  "msg_1769895419449_nyignyoeh": {
+    "id": "msg_1769895419449_nyignyoeh",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "does it delete the old chat",
+    "createdAt": 1769895419449
+  },
+  "msg_1769895421801_rjq8u4grw": {
+    "id": "msg_1769895421801_rjq8u4grw",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "assistant",
+    "content": "In this environment, each session is independent and does not retain memory of previous interactions. Once the session ends, the conversation is not stored or retrievable in future sessions. If you have any concerns about privacy or data retention, feel free to ask!",
+    "createdAt": 1769895421801
+  },
+  "msg_1769895438415_8ikgdtheu": {
+    "id": "msg_1769895438415_8ikgdtheu",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "it works but this is the same thread and after i send something instead of it adding to the chat it repalces it",
+    "createdAt": 1769895438415
+  },
+  "msg_1769895439993_jsyjkur1v": {
+    "id": "msg_1769895439993_jsyjkur1v",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "assistant",
+    "content": "It sounds like there might be a glitch or an issue with the interface you're using. Normally, each message you send should appear in the chat as part of an ongoing conversation, without replacing previous messages. You might want to try refreshing the page, checking for any updates, or using a different browser or device to see if the issue persists. If the problem continues, providing more details might help troubleshoot further.",
+    "createdAt": 1769895439993
+  },
+  "msg_1769895520709_w7vwuyr43": {
+    "id": "msg_1769895520709_w7vwuyr43",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "ok it should work now",
+    "createdAt": 1769895520709
+  },
+  "msg_1769895521305_n1u6j0snb": {
+    "id": "msg_1769895521305_n1u6j0snb",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "assistant",
+    "content": "Great! Let me know if there's anything else you need help with.",
+    "createdAt": 1769895521305
+  },
+  "msg_1769895681926_nm5b7g5rd": {
+    "id": "msg_1769895681926_nm5b7g5rd",
+    "threadId": "thread_1769894662712_x4rj85wqd",
+    "role": "user",
+    "content": "ok the suggestions should update now?",
+    "createdAt": 1769895681926
+  }
+}

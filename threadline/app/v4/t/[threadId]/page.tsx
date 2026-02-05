@@ -125,8 +125,11 @@ export default function V4ThreadPage() {
         // Refresh full message history from server (POST may only return last 2 messages)
         await loadMessages();
         
+        // Dispatch event to trigger suggestions refetch on dashboard
+        window.dispatchEvent(new CustomEvent('threadline:message-sent'));
+        
         if (process.env.NODE_ENV === 'development') {
-          console.log(`[V4-THREAD] After send: refreshed messages`);
+          console.log(`[V4-THREAD] After send: refreshed messages, dispatched refetch event`);
         }
       } else {
         // Remove optimistic message on error
